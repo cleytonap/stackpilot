@@ -1,0 +1,124 @@
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:14-alpine
+    container_name: stackpilot-postgres
+    environment:
+      POSTGRES_DB: stackpilot
+      POSTGRES_USER: stackpilot
+      POSTGRES_PASSWORD: stackpilot_dev_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U stackpilot" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - stackpilot-network
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: stackpilot-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - stackpilot-network
+
+  # Backend API (FastAPI)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: stackpilot-backend
+    env_file:
+      - .env.docker
+    environment:
+      # Application
+      APP_ENV: development
+      DEBUG: "True"
+
+      # Database
+      DATABASE_URL: postgresql://stackpilot:stackpilot_dev_password@postgres:5432/stackpilot
+
+      # Redis
+      REDIS_URL: redis://redis:6379/0
+
+      # Security (CHANGE IN PRODUCTION!)
+      SECRET_KEY: ${SECRET_KEY:-dev-secret-key-change-in-production-min-32-chars}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-dev-encryption-key-change-in-production}
+
+      # Frontend URL (for email links)
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+
+      # reCAPTCHA
+      RECAPTCHA_SECRET_KEY: ${RECAPTCHA_SECRET_KEY:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - backend_cache:/root/.cache
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - stackpilot-network
+
+  # Frontend (Next.js)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: deps
+    container_name: stackpilot-frontend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      NEXT_PUBLIC_APP_NAME: StackPilot
+      NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${NEXT_PUBLIC_RECAPTCHA_SITE_KEY:-YOUR_RECAPTCHA_SITE_KEY_HERE}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - type: volume
+        source: frontend_node_modules
+        target: /app/node_modules
+        volume:
+          nocopy: true
+      - type: volume
+        source: frontend_next
+        target: /app/.next
+    command: npm run dev
+    networks:
+      - stackpilot-network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  backend_cache:
+    driver: local
+  frontend_node_modules:
+    driver: local
+  frontend_next:
+    driver: local
+
+networks:
+  stackpilot-network:
+    driver: bridge

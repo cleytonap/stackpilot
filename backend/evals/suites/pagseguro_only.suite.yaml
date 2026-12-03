@@ -1,0 +1,8 @@
+name: pagseguro_only
+description: "Avaliação do fluxo PagBank/PagSeguro: setup OAuth, consultas financeiras e reconhecimento de aliases"
+category: "payment"
+priority: 2
+test_file: "pagseguro_only.jsonl"
+prerequisites:
+  credentials: ["pagseguro"]
+  notes: "Requer credencial OAuth pagseguro configurada. Casos de setup (pagseguro_setup_*) rodam sem credencial."

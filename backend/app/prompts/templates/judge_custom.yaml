@@ -1,0 +1,54 @@
+name: judge_custom
+description: "Custom criteria evaluation prompt for LLM-as-Judge (evaluates against arbitrary criteria)"
+current_version: "v2"
+variables: [user_input, tool_data_section, response, criteria]
+
+versions:
+  v1:
+    content: |
+      Avalie a resposta do assistente com base nos criterios fornecidos.
+
+      PERGUNTA DO USUARIO:
+      {user_input}
+
+      {tool_data_section}
+
+      RESPOSTA DO ASSISTENTE:
+      {response}
+
+      CRITERIO DE AVALIACAO:
+      {criteria}
+
+      A resposta atende ao criterio? Responda em JSON:
+      {{"passed": true, "reasoning": "explicacao breve"}}
+
+      Responda APENAS true ou false para "passed", com uma explicacao breve em "reasoning".
+    created_at: "2026-02-04"
+    author: "initial"
+    change_note: "Initial version extracted from llm_judge.py"
+
+  v2:
+    content: |
+      Avalie a resposta do assistente com base nos critérios fornecidos.
+
+      ### CONTEXTO DE EXECUÇÃO
+      PERGUNTA DO USUÁRIO:
+      {user_input}
+
+      {tool_data_section}
+      
+      IMPORTANTE: A seção "DADOS RETORNADOS PELA API (tool calls)" acima contém a VERDADE ABSOLUTA sobre quais ferramentas foram chamadas e quais dados foram retornados. Se uma ferramenta aparece lá, ela FOI CHAMADA, mesmo que o assistente não mencione isso explicitamente no texto. Use esses dados para validar critérios que exigem chamadas de ferramentas.
+
+      ### RESPOSTA DO ASSISTENTE:
+      {response}
+
+      ### CRITÉRIO DE AVALIÇÃO:
+      {criteria}
+
+      A resposta atende ao critério? Responda em JSON:
+      {{"passed": true, "reasoning": "explicação breve baseada nos fatos acima"}}
+
+      Responda APENAS true ou false para "passed", com uma explicação breve em "reasoning".
+    created_at: "2026-03-03"
+    author: "antigravity"
+    change_note: "Enhanced instructions to prioritize tool call data as primary evidence, preserving v1."

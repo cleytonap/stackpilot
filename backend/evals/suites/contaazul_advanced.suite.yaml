@@ -1,0 +1,38 @@
+name: contaazul_advanced
+description: "Suite avançada Conta Azul — analytics, paginação, robustez e anti-alucinação"
+category: "finance"
+priority: 3
+
+# Fixed user — pre-seeded with deterministic Conta Azul ERP data.
+# Prerequisites: run `python evals/seed_contaazul.py` once per month.
+user: "eval-contaazul@stackpilot.internal"
+
+prerequisites:
+  credentials: []
+  notes: |
+    Usuário fixo com credencial OAuth no banco local.
+
+    ⚠️  SEED OBRIGATÓRIO ANTES DE RODAR ESTA SUITE
+    Os test cases validam valores numéricos exatos (assertions contains_any) para o
+    MÊS CORRENTE. Se o seed não foi executado para o mês atual, todos os testes
+    analíticos falharão pois a API retornará resultados vazios.
+
+    Antes de rodar esta suite, execute SEMPRE:
+      python evals/seed_contaazul.py
+
+    O seed é idempotente: se os dados do mês já existem, não duplica nada.
+    Se você mudou de mês desde o último seed, re-execute para criar os dados do
+    mês corrente (ex: rodou seed em março → virou abril → rode o seed novamente).
+
+    Dados criados pelo seed (prefixo EVAL_CA_YYYYMM, mês corrente):
+      - 10 clientes (mix PF/PJ: João Carlos Silva, Maria Fernanda Santos,
+        Construtora Horizonte, Pedro Oliveira, Clínica Bem Estar, Ana Rodrigues,
+        Carlos Lima, Loja Mais Ativa, Fernanda Souza, Tech Solutions Informática)
+      - 120 vendas distribuídas entre os 10 clientes (faturamento = R$ 556.198,60,
+        ticket médio = R$ 4.634,99) — exige 2 páginas para paginação completa
+      - 110 contas a receber (total = R$ 201.112,50) — exige 2 páginas
+        Datas de vencimento distribuídas do dia 1 ao 28 do mês:
+        vencidas = ATRASADO, futuras = EM_ABERTO (mix natural)
+      - 55 contas a pagar (total = R$ 112.050,00) — 1 página
+    Token OAuth expira em 1h. Re-rodar o seed ou renovar via
+    CONTAAZUL_CLIENT_ID/SECRET se o token expirar entre seed e evals.

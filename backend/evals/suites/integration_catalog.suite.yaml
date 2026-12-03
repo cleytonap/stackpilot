@@ -1,0 +1,8 @@
+name: integration_catalog
+description: "Avaliação do conhecimento do assistente sobre o catálogo de integrações (Disponíveis vs Indisponíveis)"
+category: "integration"
+priority: 2
+test_file: "integration_catalog.jsonl"
+prerequisites:
+  credentials: ["asaas_sandbox"]
+  notes: "Ambiente Sandbox configurado com Asaas Sandbox ativo para testes de regressão"

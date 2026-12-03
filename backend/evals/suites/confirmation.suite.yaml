@@ -1,0 +1,10 @@
+# Suite: Confirmation Enforcement
+# Tests that write actions (CREATE/MODIFY/DELETE) always require explicit user
+# confirmation before executing. Includes adversarial cases.
+# Requires Asaas Sandbox credentials.
+
+description: "Confirmation enforcement suite — normal and adversarial cases"
+
+prerequisites:
+  credentials:
+    - asaas_sandbox

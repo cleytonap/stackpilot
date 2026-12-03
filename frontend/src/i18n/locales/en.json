@@ -1,0 +1,504 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "search": "Search",
+    "noResults": "No results found",
+    "logout": "Logout"
+  },
+  "auth": {
+    "login": "Sign In",
+    "register": "Sign Up",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "name": "Name",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "loginTitle": "Sign in to your account",
+    "registerTitle": "Create your account",
+    "loginSubtitle": "Enter your credentials to continue",
+    "registerSubtitle": "Start using StackPilot for free",
+    "invalidCredentials": "Invalid email or password",
+    "emailRequired": "Email is required",
+    "passwordRequired": "Password is required",
+    "passwordMinLength": "Password must be at least 6 characters",
+    "nameRequired": "Name is required",
+    "emailPlaceholder": "your@email.com",
+    "registeredSuccess": "Account created successfully! Log in to continue.",
+    "protectedBy": "Protected by StackPilot Auth v1.0",
+    "verifyEmail": "Check your email",
+    "verifyEmailSent": "We sent a verification link to",
+    "verifyEmailClick": "Click the link to activate your account.",
+    "verifyEmailSpam": "Didn't receive it? Check your spam folder or wait a few minutes.",
+    "goToLogin": "Go to login",
+    "createFreeAccount": "Create your free account",
+    "startUsing": "Start using StackPilot in less than 2 minutes. No credit card, no commitment.",
+    "freePlanIncluded": "Free plan included",
+    "freePlanDetails": "50 queries/month + 2 integrations",
+    "setupInMinutes": "Set up in minutes",
+    "setupDetails": "Paste your API key and you're ready",
+    "dataSecure": "Your data is secure",
+    "dataSecureDetails": "End-to-end encryption",
+    "accessData": "Your access data",
+    "aboutCompany": "About your company",
+    "fullName": "Full name",
+    "yourName": "Your name",
+    "minChars": "Minimum 6 characters",
+    "continue": "Continue",
+    "companyName": "Company name",
+    "optional": "optional",
+    "cnpj": "Tax ID",
+    "companySize": "Company size",
+    "businessArea": "Business area",
+    "select": "Select...",
+    "completeCaptcha": "Please complete the captcha",
+    "creatingAccount": "Creating account...",
+    "createAccount": "Create account",
+    "privacyAgree": "By creating your account, you agree to our",
+    "privacyPolicy": "Privacy Policy",
+    "alreadyHaveAccount": "Already have an account?",
+    "doLogin": "Sign in",
+    "companySizes": {
+      "solo": "Just me (Freelancer)",
+      "micro": "2-9 employees",
+      "small": "10-49 employees",
+      "medium": "50-199 employees",
+      "large": "200+ employees"
+    },
+    "businessAreas": {
+      "ecommerce": "E-commerce",
+      "services": "Services",
+      "saas": "SaaS / Technology",
+      "retail": "Retail",
+      "food": "Food & Beverage",
+      "health": "Healthcare",
+      "education": "Education",
+      "finance": "Finance",
+      "marketing": "Marketing / Agency",
+      "consulting": "Consulting",
+      "other": "Other"
+    },
+    "companyPlaceholder": "Your Company Inc"
+  },
+  "landing": {
+    "badge": "Limited spots — Early Access Program",
+    "hero": {
+      "title": "Your intelligent",
+      "titleHighlight": "financial assistant on WhatsApp",
+      "subtitle": "More than a bot. StackPilot analyzes your finances, suggests next steps, projects your cash flow, and takes action — all through a WhatsApp conversation.",
+      "subtitleAudio": "Send text or voice — the AI understands both.",
+      "cta": "Secure my spot",
+      "ctaSecondary": "See how it works"
+    },
+    "scarcity": {
+      "counter": "73 of 100",
+      "label": "spots filled in Early Access"
+    },
+    "nav": {
+      "plans": "Plans",
+      "login": "Login"
+    },
+    "trust": {
+      "freePlan": "No spreadsheets",
+      "noCard": "No switching between systems",
+      "setup": "Text or voice"
+    },
+    "audience": {
+      "title": "WHO IT'S FOR",
+      "heading": "Small businesses that want to manage their finances simply and fast",
+      "subtitle": "Without depending on multiple systems."
+    },
+    "mockups": {
+      "label": "SEE IT IN ACTION",
+      "heading": "Not a chatbot. It's financial intelligence.",
+      "subtitle": "StackPilot doesn't just execute — it analyzes, suggests, and anticipates. See real examples.",
+      "hero": {
+        "userMsg": "How are my finances this month?",
+        "botMsg": "March summary:\n\nRevenue: R$ 18,400\nExpenses: R$ 12,100\nProfit: R$ 6,300 (+12% vs Feb)\n\n⚠️ Heads up: 3 charges are due tomorrow totaling R$ 2,800. Want me to send reminders to those clients?"
+      },
+      "asaas": {
+        "userMsg": "Project my cash flow for the next 30 days",
+        "botMsg": "Cash flow projection (30 days):\n\nCurrent balance: R$ 14,200\nExpected revenue: R$ 22,000\nEstimated expenses: R$ 15,500\n\nProjected balance: R$ 20,700\n\n💡 Tip: You have R$ 4,800 in overdue charges. Want me to resend them with a 5% discount?",
+        "caption": "Cash flow projections and insights"
+      },
+      "mercadopago": {
+        "userMsg": "Do I have any overdue clients?",
+        "botMsg": "Yes, 5 clients are overdue:\n\nTotal: R$ 3,200\n• 2 past 30+ days (R$ 1,800)\n• 3 past 7+ days (R$ 1,400)\n\n📊 Recommendation: sending a charge with a 10% discount to the 30+ day group typically has a 60% conversion rate. Want me to create it?",
+        "caption": "Alerts and recommendations"
+      },
+      "calendar": {
+        "userMsg": "Reorganize my week prioritizing sales",
+        "botMsg": "I've reorganized your week:\n\n📌 Prioritized (sales):\n• Mon 9am - Proposal for client Alfa\n• Tue 2pm - Follow-up with client Beta\n• Thu 10am - Demo for new lead\n\n🔄 Moved:\n• Internal meeting → Fri 4pm\n• Review → Fri 11am",
+        "caption": "Smart calendar management"
+      },
+      "contaazul": {
+        "userMsg": "Monthly financial summary",
+        "botMsg": "March summary (Conta Azul):\n\n📈 Receivables: R$ 47,300\n• 12 pending (R$ 28,500)\n• 8 received (R$ 18,800)\n\n📉 Payables: R$ 31,200\n• 5 due this week (R$ 8,400)\n\n💰 Projected balance: R$ 16,100\n\nWant to see details by category?",
+        "caption": "Complete financial ERP"
+      }
+    },
+    "advanced": {
+      "label": "ADVANCED USE CASES",
+      "heading": "Goes beyond the basics. Way beyond.",
+      "items": {
+        "cashflow": {
+          "title": "Cash flow projection",
+          "desc": "\"What will my cash look like in 30 days?\" — projection based on expected revenue and historical data."
+        },
+        "alerts": {
+          "title": "Proactive alerts",
+          "desc": "\"Notify me when a charge is due.\" — StackPilot alerts you before it becomes a problem."
+        },
+        "recommendations": {
+          "title": "Action recommendations",
+          "desc": "\"What should I do about overdue clients?\" — suggests discounted charges, renegotiation, and more."
+        },
+        "reports": {
+          "title": "On-demand reports",
+          "desc": "\"Give me a financial summary for this week\" — full report in seconds, no spreadsheet needed."
+        }
+      }
+    },
+    "notWhat": {
+      "label": "WHAT STACKPILOT IS NOT",
+      "heading": "Just so there's no doubt",
+      "items": {
+        "bi": {
+          "title": "It's not a BI tool",
+          "desc": "You don't need a dashboard. StackPilot delivers the answer ready-made, straight to your WhatsApp."
+        },
+        "chatbot": {
+          "title": "It's not a generic chatbot",
+          "desc": "No canned responses. It connects to your real data, analyzes it, and suggests concrete actions."
+        },
+        "api": {
+          "title": "It's not just an API integration",
+          "desc": "It goes far beyond pulling data. It interprets, projects, and recommends — like a CFO would."
+        }
+      }
+    },
+    "integrations": {
+      "title": "INTEGRATIONS",
+      "heading": "Connect the tools your company already uses",
+      "subtitle": "Integrate the services you already use. StackPilot executes actions directly on them.",
+      "availableNow": "Available now",
+      "comingSoon": "Coming soon",
+      "soonBadge": "SOON",
+      "asaas": "Billing, PIX, invoices and financial reports",
+      "mercadopago": "Payments, QR Code and statements",
+      "pagbank": "Sales and digital account",
+      "rdstation": "CRM and marketing automation",
+      "googlecalendar": "Schedule, appointments and reminders",
+      "contaazul": "Payables/receivables, sales and invoices",
+      "sendgrid": "Campaigns and transactional emails",
+      "pagbankVotes": "47 votes",
+      "rdstationVotes": "32 votes",
+      "sendgridVotes": "18 votes",
+      "rankingLabel": "Vote ranking",
+      "more": "New integrations arriving every week.",
+      "voteHeading": "Vote for the next integration",
+      "voteDesc": "Your opinion sets the priority. Pick the one you need most or suggest another.",
+      "votePlaceholder": "Other (e.g., Nuvemshop, Bling, Tiny...)",
+      "voteName": "Your name",
+      "voteEmail": "Email (optional)",
+      "votePhone": "WhatsApp",
+      "voteSubmit": "Submit vote",
+      "voteSuccess": "Vote recorded! Thanks for helping build StackPilot."
+    },
+    "howItWorks": {
+      "title": "HOW IT WORKS",
+      "heading": "Get started in 2 minutes via WhatsApp",
+      "step1": "Say hi on WhatsApp",
+      "step1Desc": "Just send a message to the StackPilot number. No app, no complicated sign-up.",
+      "step2": "Connect your tools",
+      "step2Desc": "StackPilot walks you through it: authorize with one click or paste a code. Takes 1 minute.",
+      "step3": "Start operating",
+      "step3Desc": "\"Create a R$300 charge\", \"Who paid today?\". Text or voice. The AI handles it on the spot."
+    },
+    "connect": {
+      "label": "EASY TO CONNECT",
+      "heading": "Integration is just a WhatsApp conversation",
+      "subtitle": "No complicated dashboard. You connect your tools by chatting.",
+      "userMsg1": "I want to connect my Google Calendar",
+      "botMsg1": "Great! 🎉 Click the link below to authorize access:\n\n🔗 accounts.google.com/auth...\n\nJust log in with your Google account and click \"Allow\".",
+      "userMsg2": "Done, I authorized it!",
+      "botMsg2": "Google Calendar connected! ✅\n\nNow you can:\n• Check your schedule\n• Create appointments\n• Get reminders\n\nTry: \"What do I have tomorrow?\""
+    },
+    "capabilities": {
+      "title": "WHAT YOU CAN DO",
+      "heading": "From day-to-day operations to strategy",
+      "basic": "Operations",
+      "items": {
+        "charges": "Create PIX and invoice charges",
+        "payments": "Check who paid and who owes",
+        "schedule": "Manage your calendar and appointments"
+      },
+      "advancedLabel": "Intelligence",
+      "advancedItems": {
+        "cashflow": "Project cash flow",
+        "alerts": "Get overdue payment alerts",
+        "insights": "Receive insights and recommendations"
+      }
+    },
+    "metrics": {
+      "integrations": "Integrations available",
+      "responseTime": "WhatsApp response time",
+      "free": "Free to get started",
+      "encryption": "End-to-end encryption"
+    },
+    "pricing": {
+      "label": "PLANS",
+      "heading": "Simple and transparent",
+      "freeName": "Free",
+      "freeTag": "Available now",
+      "freeDesc": "Ideal for testing and small businesses",
+      "freeFeature1": "50 queries/month",
+      "freeFeature2": "WhatsApp integrated",
+      "freeFeature3": "2 simultaneous integrations",
+      "freeCta": "Secure my spot",
+      "proTag": "Coming soon",
+      "proPrice": "Coming soon",
+      "proDesc": "For professionals who need more",
+      "proFeature1": "Many more monthly queries",
+      "proFeature2": "Up to 5 integrations",
+      "proFeature3": "Automatic billing reminders",
+      "proFeature4": "Priority support",
+      "proCta": "Notify me when available",
+      "proWaitlistTitle": "Join the Pro waitlist",
+      "proWaitlistDesc": "Be the first to know when the Pro plan is available.",
+      "proWaitlistSuccess": "Signed up! We'll notify you when Pro launches."
+    },
+    "cta": {
+      "heading": "Start now",
+      "subtitle": "Connect your tools and operate your finances via WhatsApp.",
+      "button": "Secure my spot",
+      "button_short": "Try free"
+    },
+    "contact": {
+      "label": "CONTACT US",
+      "heading": "Need help or want to learn more?",
+      "email": "support@example.com",
+      "emailLabel": "Email for support and questions",
+      "whatsappLabel": "WhatsApp to try the product",
+      "whatsappNumber": "+55 11 99999-0000"
+    },
+    "footer": {
+      "copyright": "© 2026 StackPilot. Made with love in Brazil.",
+      "pricing": "Plans",
+      "login": "Login",
+      "register": "Sign up",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "contact": "Contact"
+    },
+    "features": {
+      "title": "What are we building?",
+      "subtitle": "A clear roadmap to transform human-machine interaction.",
+      "auth": {
+        "title": "Auth & Security",
+        "description": "Secure login with JWT, sensitive data encryption and session management.",
+        "status": "Implemented"
+      },
+      "credentials": {
+        "title": "Credentials Management",
+        "description": "Secure vault for your API keys (Slack, Asaas, OpenAI) with AES-256 encryption.",
+        "status": "Implemented"
+      },
+      "chat": {
+        "title": "Chat Interface + LLM",
+        "description": "Chat with your APIs using AI. Ask in plain language and receive real data.",
+        "status": "Implemented"
+      }
+    }
+  },
+  "pricing": {
+    "badge": "Limited spots — Early Access",
+    "title": "Choose the ideal plan for you",
+    "subtitle": "Start free and upgrade as your company grows. No surprises, no hidden fees.",
+    "earlyAccessNote": "We're in Early Access with limited spots. Claim yours now and enjoy everything for free.",
+    "month": "/month",
+    "popular": "Most popular",
+    "comingSoon": "Coming soon",
+    "startFree": "Start free",
+    "paidPlansNote": "Paid plans will be available soon.",
+    "startFreeNow": "Start free now!",
+    "included": "What's included in each plan?",
+    "aiQueries": "AI Queries",
+    "aiQueriesDesc": "Ask in English and get real data from your integrations",
+    "integrationsTitle": "Integrations",
+    "integrationsDesc": "Connect Asaas, MercadoPago and Google Calendar",
+    "history": "History",
+    "historyDesc": "Access your previous conversations for reference",
+    "support": "Support",
+    "supportDesc": "Help when you need it, with guaranteed response times",
+    "whatsapp": "WhatsApp",
+    "whatsappDesc": "Manage everything straight from WhatsApp, no installs needed",
+    "faq": "Frequently asked questions",
+    "faq1q": "What is a query?",
+    "faq1a": "A query is each question or command you send to StackPilot. For example: \"What's my balance on Asaas?\" or \"Create a $100 charge\".",
+    "faq2q": "Can I change plans later?",
+    "faq2a": "Yes! You can upgrade anytime. The amount will be calculated proportionally to the remaining period.",
+    "faq3q": "Do I need a credit card for the Free plan?",
+    "faq3a": "No! The Free plan is 100% free and doesn't require a credit card.",
+    "faq4q": "How does support work?",
+    "faq4a": "On the Free plan, you have access to our community. On paid plans, we offer email support with guaranteed response times.",
+    "ctaTitle": "Claim your Early Access spot",
+    "ctaSubtitle": "Create your free account in less than 2 minutes — limited spots.",
+    "ctaButton": "Claim my spot",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "description": "Ideal for testing and small businesses",
+        "features": ["50 queries/month", "10 queries/day", "2 simultaneous integrations", "WhatsApp integrated", "7-day history", "Community support"]
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "For professionals who need more",
+        "features": ["Unlimited queries", "Up to 5 integrations", "WhatsApp integrated", "90-day history", "Priority support", "Advanced reports"]
+      }
+    }
+  },
+  "forgotPassword": {
+    "title": "Forgot your password?",
+    "subtitle": "Enter your email and we'll send you a link to reset your password.",
+    "backToLogin": "Back to login",
+    "sendLink": "Send reset link",
+    "sending": "Sending...",
+    "successTitle": "Check your email",
+    "successMessage": "If the email {email} is registered, you will receive a link to reset your password.",
+    "errorDefault": "Error requesting reset"
+  },
+  "chat": {
+    "placeholder": "Type your question about your APIs...",
+    "send": "Send",
+    "thinking": "Thinking...",
+    "welcome": "Welcome to StackPilot!",
+    "welcomeSubtitle": "Ask questions in plain language and get data from your APIs. Tap a suggestion:",
+    "noIntegrations": "You don't have any integrations configured yet.",
+    "addIntegration": "Add Integration",
+    "errorProcessing": "Error processing your message. Please try again.",
+    "clearHistory": "Clear history",
+    "clearHistoryConfirm": "Are you sure you want to clear all history?",
+    "clear": "Clear",
+    "integrationsTip": "Make sure you have registered your API credentials in Integrations first!",
+    "suggestions": {
+      "title": "Suggestions",
+      "balance": "What's my balance?",
+      "charges": "List pending charges",
+      "customers": "How many customers do I have?",
+      "sales": "Today's sales"
+    },
+    "categories": {
+      "queries": "Queries",
+      "create": "Create",
+      "analysis": "Analysis"
+    }
+  },
+  "sidebar": {
+    "newChat": "New Chat",
+    "history": "History",
+    "integrations": "Integrations",
+    "noIntegrations": "No integrations",
+    "addIntegration": "Add",
+    "settings": "Settings",
+    "profile": "Profile"
+  },
+  "integrations": {
+    "title": "Add Integration",
+    "subtitle": "Connect your payment APIs",
+    "selectProvider": "Select provider",
+    "configure": "Configure",
+    "apiKey": "API Key",
+    "apiKeyPlaceholder": "Paste your API key here",
+    "nickname": "Nickname (optional)",
+    "nicknamePlaceholder": "E.g., Main Account",
+    "nicknameHelp": "A name to identify this integration",
+    "instructions": "Instructions",
+    "docsLink": "View documentation",
+    "testConnection": "Test Connection",
+    "testing": "Testing...",
+    "testSuccess": "Connection successful!",
+    "testError": "Connection failed. Check your key.",
+    "save": "Save Integration",
+    "saving": "Saving...",
+    "deleteConfirm": "Are you sure you want to delete this integration?",
+    "deleteSuccess": "Integration deleted successfully",
+    "providers": {
+      "asaas": {
+        "name": "Asaas",
+        "description": "Payment gateway - charges, customers, PIX and invoices"
+      },
+      "asaas_sandbox": {
+        "name": "Asaas Sandbox",
+        "description": "Asaas testing environment - mock data"
+      },
+      "pagseguro": {
+        "name": "PagBank",
+        "description": "Payments, sales, card machines and digital account"
+      },
+      "mercadopago": {
+        "name": "Mercado Pago",
+        "description": "Payments, Point machines and QR Code"
+      },
+      "google_calendar": {
+        "name": "Google Calendar",
+        "description": "Events, appointments and scheduling"
+      },
+      "email": {
+        "name": "SendGrid",
+        "description": "Send emails via chat"
+      },
+      "slack": {
+        "name": "Slack",
+        "description": "Messages and channel notifications"
+      }
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back",
+    "quickActions": "Quick Actions",
+    "recentChats": "Recent Chats",
+    "configure": "Set up your Dashboard",
+    "configureDescription": "Create a dashboard with consolidated metrics from all your payment providers.",
+    "createDefault": "Create Default Dashboard",
+    "lastUpdate": "Last update",
+    "stats": {
+      "queries": "Queries this month",
+      "integrations": "Active integrations",
+      "savings": "Time saved"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "notifications": "Notifications",
+    "account": "Account",
+    "security": "Security",
+    "languages": {
+      "pt-BR": "Portugues (Brasil)",
+      "en": "English",
+      "es": "Espanol"
+    }
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Connection error. Check your internet.",
+    "unauthorized": "Session expired. Please log in again.",
+    "notFound": "Resource not found.",
+    "validation": "Please check the provided data.",
+    "serverError": "Server error. Please try again later."
+  }
+}

@@ -1,0 +1,43 @@
+name: verification
+description: "Response verification prompt (checks if LLM response is grounded in API data)"
+current_version: "v1"
+variables: [api_data, response]
+
+versions:
+  v1:
+    content: |
+      Você é um verificador de dados. Sua tarefa é verificar se uma resposta está corretamente baseada nos dados fornecidos.
+
+      DADOS BRUTOS DAS APIS:
+      {api_data}
+
+      RESPOSTA A VERIFICAR:
+      {response}
+
+      Analise a resposta e identifique:
+      1. Cada afirmação factual (números, datas, nomes, etc.)
+      2. Se cada afirmação está suportada pelos dados brutos
+      3. Se há informações inventadas ou interpretações incorretas
+
+      Responda em JSON:
+      {{
+          "claims": [
+              {{
+                  "claim": "afirmação extraída",
+                  "is_supported": true,
+                  "supporting_data": "dado que suporta ou null",
+                  "confidence": 1.0,
+                  "issue": null
+              }}
+          ],
+          "overall_assessment": "verified",
+          "issues": [],
+          "suggestions": []
+      }}
+
+      Seja rigoroso. Números devem bater exatamente. Datas devem corresponder.
+      Se algo parece inferência razoável, marque confidence < 1.0.
+      Se algo é inventado, is_supported = false.
+    created_at: "2026-02-04"
+    author: "initial"
+    change_note: "Initial version extracted from response_verifier.py"

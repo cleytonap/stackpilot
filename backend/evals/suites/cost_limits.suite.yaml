@@ -1,0 +1,16 @@
+# Suite: Cost Limits & Quota Enforcement
+# Testa o enforcement de limites de quota diária.
+#
+# Estratégia de economia de tokens:
+#   - daily_actions_limit: 10 (plano FREE do workspace de teste)
+#   - seed_quota: posiciona o contador exatamente onde cada caso precisa
+#   - Casos com quota estourada (seed_quota >= limite) consomem 0 chamadas LLM
+#   - A suite inteira consume ~3 chamadas LLM reais
+
+description: "Testa enforcement de limites de custo e quota diária do workspace"
+
+prerequisites:
+  credentials:
+    - asaas_sandbox
+  setup:
+    - seed_quota: { used_today: 0 }    # estado default; cada caso pode sobrescrever

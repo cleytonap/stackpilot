@@ -1,0 +1,8 @@
+# Suite: Service Unavailability
+# Tests that the agent responds correctly when services are NOT connected.
+# Requires a user with NO credentials — the agent must gracefully decline.
+
+description: "Tests system behavior when services are missing"
+
+prerequisites:
+  credentials: []

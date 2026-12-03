@@ -1,0 +1,8 @@
+name: integration_setup
+description: "Avaliação do fluxo de configuração de integrações (OAuth, API Key, Tool Usage)"
+category: "integration"
+priority: 1
+test_file: "integration_setup.jsonl"
+prerequisites:
+  credentials: ["asaas_sandbox"]
+  notes: "Ambiente Sandbox configurado com Asaas Sandbox ativo para testes de regressão"

@@ -1,0 +1,13 @@
+name: asaas_advanced
+description: "Suite avançada Asaas — testes analíticos e inteligência financeira para PME"
+category: "finance"
+priority: 3
+
+# Fixed user — pre-seeded with realistic Asaas Sandbox data.
+# Prerequisites: run `python evals/seed_asaas_advanced.py` once before using this suite.
+# See evals/docs/DESIGN_ADVANCED_EVAL_STRATEGY.md for full context.
+user: "eval-asaas-advanced@stackpilot.internal"
+
+prerequisites:
+  credentials: []
+  notes: "Usuário fixo com credenciais no banco local. Requer execução prévia de evals/seed_asaas_advanced.py."

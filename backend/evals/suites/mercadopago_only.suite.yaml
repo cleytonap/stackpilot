@@ -1,0 +1,9 @@
+# Suite: MercadoPago Only
+# Tests all main functionalities of the MercadoPago integration.
+# Requires a user with ONLY MercadoPago Sandbox credentials to ensure isolation.
+
+description: "Comprehensive test suite for MercadoPago agent functionalities"
+
+prerequisites:
+  credentials:
+    - mercadopago_sandbox

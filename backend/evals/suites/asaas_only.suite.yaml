@@ -1,0 +1,9 @@
+# Suite: Asaas Only
+# Tests all main functionalities of the Asaas integration.
+# Requires a user with ONLY Asaas Sandbox credentials to ensure isolation.
+
+description: "Comprehensive test suite for Asaas agent functionalities"
+
+prerequisites:
+  credentials:
+    - asaas_sandbox

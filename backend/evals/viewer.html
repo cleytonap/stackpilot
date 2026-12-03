@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StackPilot Eval Viewer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f7fa;
+      color: #1a1a2e;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 30px 0 20px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .header p {
+      color: #6b7280;
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    /* File Picker */
+    .file-picker {
+      text-align: center;
+      padding: 40px 20px;
+      border: 2px dashed #d1d5db;
+      border-radius: 12px;
+      background: #fff;
+      margin-bottom: 24px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .file-picker:hover {
+      border-color: #6366f1;
+    }
+
+    .file-picker.hidden {
+      display: none;
+    }
+
+    .file-picker input {
+      display: none;
+    }
+
+    .file-picker .label {
+      font-size: 16px;
+      color: #6b7280;
+    }
+
+    .file-picker .label strong {
+      color: #6366f1;
+    }
+
+    /* Metadata Bar */
+    .metadata {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #6b7280;
+      background: #fff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .metadata span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .metadata .tag {
+      background: #eef2ff;
+      color: #4338ca;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    /* Summary Cards */
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid #e5e7eb;
+    }
+
+    .card .value {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .card .label {
+      font-size: 12px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .card.pass .value {
+      color: #059669;
+    }
+
+    .card.fail .value {
+      color: #dc2626;
+    }
+
+    .card.rate .value {
+      color: #6366f1;
+    }
+
+    .card.time .value {
+      color: #d97706;
+    }
+
+    /* Pass Rate Bar */
+    .rate-bar {
+      height: 8px;
+      background: #fee2e2;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .rate-bar .fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+
+    .rate-bar .fill.perfect {
+      background: #059669;
+    }
+
+    .rate-bar .fill.good {
+      background: #6366f1;
+    }
+
+    .rate-bar .fill.warn {
+      background: #d97706;
+    }
+
+    .rate-bar .fill.bad {
+      background: #dc2626;
+    }
+
+    /* Test List */
+    .test-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .test-item {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .test-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+
+    .test-header:hover {
+      background: #f9fafb;
+    }
+
+    .test-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .test-badge.pass {
+      background: #d1fae5;
+      color: #059669;
+    }
+
+    .test-badge.fail {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .test-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .test-id {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .test-desc {
+      font-size: 12px;
+      color: #6b7280;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .test-meta {
+      font-size: 12px;
+      color: #9ca3af;
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .test-chevron {
+      color: #9ca3af;
+      transition: transform 0.2s;
+      font-size: 12px;
+    }
+
+    .test-item.open .test-chevron {
+      transform: rotate(90deg);
+    }
+
+    /* Test Detail */
+    .test-detail {
+      display: none;
+      border-top: 1px solid #e5e7eb;
+      padding: 16px;
+      background: #fafbfc;
+    }
+
+    .test-item.open .test-detail {
+      display: block;
+    }
+
+    /* Section inside detail */
+    .detail-section {
+      margin-bottom: 16px;
+    }
+
+    .detail-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-section h4 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    /* Input/Response */
+    .io-block {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .io-block.input {
+      border-left: 3px solid #6366f1;
+    }
+
+    .io-block.response {
+      border-left: 3px solid #059669;
+    }
+
+    /* Trace Timeline */
+    .trace {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .trace-step {
+      display: flex;
+      gap: 12px;
+      position: relative;
+      padding-bottom: 12px;
+    }
+
+    .trace-step:last-child {
+      padding-bottom: 0;
+    }
+
+    .trace-step::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 28px;
+      bottom: 0;
+      width: 2px;
+      background: #e5e7eb;
+    }
+
+    .trace-step:last-child::before {
+      display: none;
+    }
+
+    .trace-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .trace-dot.user {
+      background: #eef2ff;
+      color: #4338ca;
+    }
+
+    .trace-dot.tool {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .trace-dot.assistant {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .trace-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .trace-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+
+    .trace-content {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 13px;
+    }
+
+    .trace-content pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 12px;
+    }
+
+    .trace-args,
+    .trace-result {
+      margin-top: 6px;
+    }
+
+    .trace-args summary,
+    .trace-result summary {
+      font-size: 12px;
+      color: #6366f1;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .trace-args pre,
+    .trace-result pre {
+      margin-top: 4px;
+      background: #f3f4f6;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      overflow-x: auto;
+    }
+
+    /* Assertions Table */
+    .assertions-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .assertions-table th {
+      text-align: left;
+      padding: 8px;
+      background: #f3f4f6;
+      font-weight: 600;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .assertions-table td {
+      padding: 8px;
+      border-top: 1px solid #e5e7eb;
+      vertical-align: top;
+    }
+
+    .assertions-table tr:hover td {
+      background: #f9fafb;
+    }
+
+    .assert-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .assert-badge.pass {
+      background: #d1fae5;
+      color: #059669;
+    }
+
+    .assert-badge.fail {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .assert-msg {
+      font-size: 12px;
+      color: #6b7280;
+      min-width: 150px;
+    }
+
+    .value-details {
+      margin-top: 2px;
+    }
+
+    .value-details summary {
+      color: #6366f1;
+      cursor: pointer;
+      font-weight: 500;
+      outline: none;
+      list-style: none;
+    }
+
+    .value-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .value-details pre {
+      margin-top: 4px;
+      background: #f3f4f6;
+      padding: 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-width: 400px;
+      border: 1px solid #e5e7eb;
+    }
+
+    /* Provenance */
+    .prov-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .prov-tag {
+      background: #eef2ff;
+      color: #4338ca;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .prov-tag.warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* Reload */
+    .reload-btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 8px 16px;
+      background: #6366f1;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .reload-btn:hover {
+      background: #4f46e5;
+    }
+
+    @media (max-width: 640px) {
+      .summary {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .test-meta {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>StackPilot Eval Viewer</h1>
+      <p>Visualizador de resultados de testes de avaliacao</p>
+    </div>
+
+    <div class="file-picker" id="filePicker" onclick="document.getElementById('fileInput').click()">
+      <input type="file" id="fileInput" accept=".json" onchange="loadFile(event)">
+      <div class="label" id="pickerLabel">Carregando resultados...</div>
+    </div>
+
+    <div id="content" style="display:none">
+      <div class="metadata" id="metadata"></div>
+      <div class="summary" id="summary"></div>
+      <div class="test-list" id="testList"></div>
+      <div style="text-align:center; margin-top: 20px;">
+        <button class="reload-btn" onclick="reset()">Carregar outro arquivo</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Drag and drop support
+    const picker = document.getElementById('filePicker');
+    picker.addEventListener('dragover', e => { e.preventDefault(); picker.style.borderColor = '#6366f1'; });
+    picker.addEventListener('dragleave', () => { picker.style.borderColor = '#d1d5db'; });
+    picker.addEventListener('drop', e => {
+      e.preventDefault();
+      picker.style.borderColor = '#d1d5db';
+      const file = e.dataTransfer.files[0];
+      if (file && file.name.endsWith('.json')) processFile(file);
+    });
+
+    function loadFile(event) {
+      const file = event.target.files[0];
+      if (file) processFile(file);
+    }
+
+    function processFile(file) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          render(data, file.name);
+        } catch (err) {
+          alert('Erro ao ler JSON: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function showPickerDefault() {
+      document.getElementById('pickerLabel').innerHTML =
+        'Clique para selecionar um arquivo <strong>run_*.json</strong><br>ou arraste e solte aqui';
+    }
+
+    function reset() {
+      document.getElementById('filePicker').classList.remove('hidden');
+      document.getElementById('content').style.display = 'none';
+      document.getElementById('fileInput').value = '';
+      showPickerDefault();
+    }
+
+    // Auto-load latest results on page open
+    (async function autoLoad() {
+      try {
+        const res = await fetch('results/latest.json');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+        render(data, 'latest.json (auto-loaded)');
+      } catch {
+        showPickerDefault();
+      }
+    })();
+
+    function esc(s) {
+      if (s == null) return '';
+      const d = document.createElement('div');
+      d.textContent = String(s);
+      return d.innerHTML;
+    }
+
+    function render(data, filename) {
+      document.getElementById('filePicker').classList.add('hidden');
+      document.getElementById('content').style.display = 'block';
+
+      const meta = data.metadata || {};
+      const summary = data.summary || {};
+      const tests = data.tests || [];
+
+      // Metadata
+      const metaEl = document.getElementById('metadata');
+      let promptVersionsHtml = '';
+      if (meta.prompt_versions) {
+        const pvs = Object.values(meta.prompt_versions).map(pv =>
+          `<span class="tag" title="${esc(pv.content_hash)}">${esc(pv.name)}:${esc(pv.version)}</span>`
+        ).join(' ');
+        promptVersionsHtml = `<span>Prompts: ${pvs}</span>`;
+      }
+      metaEl.innerHTML = `
+    ${filename ? `<span>Arquivo: <strong>${esc(filename)}</strong></span>` : ''}
+    ${summary.test_files && summary.test_files.length > 0 ? `<span>Suítes: ${summary.test_files.map(f => `<span class="tag">${esc(f)}</span>`).join(' ')}</span>` : ''}
+    <span>Modo: <span class="tag">${esc(meta.mode || summary.mode || '?')}</span></span>
+    <span>Timestamp: ${esc((meta.timestamp || '').replace('T', ' ').slice(0, 19))}</span>
+    ${meta.commit ? `<span>Commit: <code>${esc(meta.commit)}</code></span>` : ''}
+    ${meta.user ? `<span>Usuário: <span class="tag" title="ID: ${meta.user.id}">${esc(meta.user.email)}</span></span>` : ''}
+    ${meta.user ? `<span>Credenciais: ${meta.user.credentials && meta.user.credentials.length > 0 ? meta.user.credentials.map(c => `<span class="tag">${esc(c)}</span>`).join(' ') : '<span class="tag" style="background:#f3f4f6; color:#9ca3af">Nenhuma</span>'}</span>` : ''}
+    ${meta.agent_model ? `<span>Agente: <span class="tag">${esc(meta.agent_model)}</span></span>` : ''}
+    ${meta.eval_judge_model ? `<span>Judge: <span class="tag">${esc(meta.eval_judge_model)}</span></span>` : ''}
+    ${promptVersionsHtml}
+  `;
+
+      // Summary cards
+      const total = summary.total || tests.length;
+      const passed = summary.passed || tests.filter(t => t.passed).length;
+      const failed = summary.failed || total - passed;
+      const rate = total > 0 ? (passed / total * 100) : 0;
+      const avgMs = summary.avg_execution_ms || 0;
+
+      let barClass = 'bad';
+      if (rate === 100) barClass = 'perfect';
+      else if (rate >= 95) barClass = 'good';
+      else if (rate >= 80) barClass = 'warn';
+
+      document.getElementById('summary').innerHTML = `
+    <div class="card"><div class="value">${total}</div><div class="label">Total</div></div>
+    <div class="card pass"><div class="value">${passed}</div><div class="label">Passaram</div></div>
+    <div class="card fail"><div class="value">${failed}</div><div class="label">Falharam</div></div>
+    <div class="card rate">
+      <div class="value">${rate.toFixed(1)}%</div><div class="label">Taxa de Sucesso</div>
+      <div class="rate-bar"><div class="fill ${barClass}" style="width:${rate}%"></div></div>
+    </div>
+    <div class="card time"><div class="value">${avgMs}</div><div class="label">Tempo medio (ms)</div></div>
+  `;
+
+      // Test list
+      const listEl = document.getElementById('testList');
+      listEl.innerHTML = '';
+
+      tests.forEach((t, idx) => {
+        const item = document.createElement('div');
+        item.className = 'test-item';
+        const passed = t.passed;
+        const badge = passed ? '&#10003;' : '&#10007;';
+        const badgeClass = passed ? 'pass' : 'fail';
+        const execMs = t.execution_time_ms || 0;
+        const tools = (t.tool_calls_made || []).join(', ') || 'none';
+
+        item.innerHTML = `
+      <div class="test-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="test-badge ${badgeClass}">${badge}</div>
+        <div class="test-info">
+          <div class="test-id">${esc(t.test_id)}</div>
+          <div class="test-desc">${esc(t.description || '')}</div>
+        </div>
+        <div class="test-meta">
+          <span>${execMs}ms</span>
+          <span>${esc(t.category || '')}</span>
+        </div>
+        <div class="test-chevron">&#9654;</div>
+      </div>
+      <div class="test-detail">
+        ${renderInput(t)}
+        ${renderTrace(t)}
+        ${renderResponse(t)}
+        ${renderAssertions(t)}
+        ${renderProvenance(t)}
+      </div>
+    `;
+        listEl.appendChild(item);
+      });
+    }
+
+    function renderInput(t) {
+      const input = t.input || t.input_query || '';
+      if (!input) return '';
+      return `
+    <div class="detail-section">
+      <h4>Input</h4>
+      <div class="io-block input">${esc(input)}</div>
+    </div>`;
+    }
+
+    function renderResponse(t) {
+      const resp = t.response || t.response_content || '';
+      if (!resp) return '';
+      return `
+    <div class="detail-section">
+      <h4>Resposta</h4>
+      <div class="io-block response">${esc(resp)}</div>
+    </div>`;
+    }
+
+    function renderTrace(t) {
+      const trace = t.trace;
+      if (!trace || trace.length === 0) return '';
+
+      let html = '<div class="detail-section"><h4>Trace</h4><div class="trace">';
+      trace.forEach(step => {
+        const type = step.type || '';
+        let dotClass = 'user';
+        let icon = '&#9993;';
+        let label = 'User Query';
+
+        if (type === 'tool_call') {
+          dotClass = 'tool';
+          icon = '&#9881;';
+          label = step.tool_name || 'Tool Call';
+        } else if (type === 'assistant_response') {
+          dotClass = 'assistant';
+          icon = '&#9733;';
+          label = 'Assistant Response';
+        }
+
+        let body = '';
+        if (type === 'user_query') {
+          body = `<div class="trace-content">${esc(step.content)}</div>`;
+        } else if (type === 'tool_call') {
+          body = `<div class="trace-content">
+        <strong>${esc(step.tool_name)}</strong>
+        ${step.arguments != null ? `<details class="trace-args"><summary>Arguments</summary><pre>${esc(JSON.stringify(step.arguments, null, 2))}</pre></details>` : ''}
+        ${step.result != null ? `<details class="trace-result"><summary>Result</summary><pre>${esc(JSON.stringify(step.result, null, 2))}</pre></details>` : ''}
+      </div>`;
+        } else if (type === 'assistant_response') {
+          body = `<div class="trace-content">${esc(step.content)}</div>`;
+        }
+
+        html += `
+      <div class="trace-step">
+        <div class="trace-dot ${dotClass}">${icon}</div>
+        <div class="trace-body">
+          <div class="trace-label">Step ${step.step || ''} - ${label}</div>
+          ${body}
+        </div>
+      </div>`;
+      });
+      html += '</div></div>';
+      return html;
+    }
+
+    function renderAssertions(t) {
+      const assertions = t.assertions || t.assertion_results || [];
+      if (assertions.length === 0) return '';
+
+      let rows = '';
+      assertions.forEach(a => {
+        const p = a.passed;
+        const badgeClass = p ? 'pass' : 'fail';
+        const badgeText = p ? 'PASS' : 'FAIL';
+        const renderVal = (val) => {
+          if (val == null) return '<code style="color:#9ca3af">null</code>';
+          const isObj = typeof val === 'object';
+          const rawStr = isObj ? JSON.stringify(val, null, 2) : String(val);
+          const compactStr = isObj ? JSON.stringify(val) : String(val);
+          
+          if (compactStr.length <= 40) {
+            return `<code>${esc(compactStr)}</code>`;
+          }
+          
+          return `
+            <details class="value-details">
+              <summary title="Clique para expandir">${esc(compactStr.slice(0, 37))}...</summary>
+              <pre>${esc(rawStr)}</pre>
+            </details>
+          `;
+        };
+
+        rows += `<tr>
+      <td><span class="assert-badge ${badgeClass}">${badgeText}</span></td>
+      <td>${esc(a.type || a.assertion_type || '')}</td>
+      <td class="assert-msg">${renderVal(a.expected)}</td>
+      <td class="assert-msg">${renderVal(a.actual)}</td>
+      <td class="assert-msg" title="${esc(a.message || '')}">${esc(a.message || '')}</td>
+    </tr>`;
+      });
+
+      return `
+    <div class="detail-section">
+      <h4>Assertions</h4>
+      <div style="overflow-x:auto">
+        <table class="assertions-table">
+          <thead><tr><th></th><th>Type</th><th>Expected</th><th>Actual</th><th>Message</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>`;
+    }
+
+    function renderProvenance(t) {
+      const prov = t.provenance;
+      if (!prov) return '';
+
+      const providers = prov.providers || prov.providers_used || [];
+      const confidence = prov.confidence ?? prov.confidence_score;
+      const verified = prov.is_verified;
+
+      let tags = '';
+      if (verified === true) tags += '<span class="prov-tag">Verified</span>';
+      else if (verified === false) tags += '<span class="prov-tag warn">Unverified</span>';
+      if (confidence != null) tags += `<span class="prov-tag">Confidence: ${(confidence * 100).toFixed(0)}%</span>`;
+      providers.forEach(p => { tags += `<span class="prov-tag">${esc(p)}</span>`; });
+
+      if (!tags) return '';
+      return `
+    <div class="detail-section">
+      <h4>Provenance</h4>
+      <div class="prov-tags">${tags}</div>
+    </div>`;
+    }
+  </script>
+</body>
+
+</html>

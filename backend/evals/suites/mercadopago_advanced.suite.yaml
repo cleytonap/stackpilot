@@ -1,0 +1,12 @@
+name: mercadopago_advanced
+description: "Suite avançada Mercado Pago — analytics, robustez e anti-alucinação"
+category: "finance"
+priority: 3
+
+# Fixed user — pre-seeded with realistic Mercado Pago Sandbox data.
+# Prerequisites: run `python evals/seed_mercadopago_advanced.py` once before using this suite.
+user: "eval-mercadopago-advanced@stackpilot.internal"
+
+prerequisites:
+  credentials: []
+  notes: "Usuário fixo com credencial no banco local. Requer execução prévia de evals/seed_mercadopago_advanced.py (defaults), que cria lote mensal com 180 approved para validar paginação e valor exato."

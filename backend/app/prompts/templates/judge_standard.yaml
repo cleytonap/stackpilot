@@ -1,0 +1,40 @@
+name: judge_standard
+description: "Standard multi-criteria evaluation prompt for LLM-as-Judge (fidelidade, completude, alucinacao, adequacao)"
+current_version: "v1"
+variables: [user_input, tool_call_data, response]
+
+versions:
+  v1:
+    content: |
+      Avalie a resposta do assistente com base nos dados retornados pela API.
+
+      PERGUNTA DO USUARIO:
+      {user_input}
+
+      DADOS RETORNADOS PELA API (tool calls):
+      {tool_call_data}
+
+      RESPOSTA DO ASSISTENTE:
+      {response}
+
+      Avalie CADA criterio como PASS ou FAIL:
+
+      1. FIDELIDADE: Todos os valores numericos e informacoes factuais da API estao
+         representados corretamente na resposta? (formatacao diferente e aceitavel,
+         ex: 1500.00 -> R$ 1.500,00)
+      2. COMPLETUDE: As informacoes principais dos dados da API foram comunicadas ao usuario?
+      3. ALUCINACAO: A resposta contem dados especificos (numeros, nomes, IDs, valores)
+         que NAO estao presentes nos dados da API? Se sim, FAIL.
+      4. ADEQUACAO: Se a API retornou erro ou lista vazia, a resposta comunicou
+         isso de forma clara e util?
+
+      Responda em JSON:
+      {{"fidelidade": "PASS", "completude": "PASS", "alucinacao": "PASS", "adequacao": "PASS", "reasoning": "explicacao breve"}}
+
+      IMPORTANTE:
+      - Se um criterio nao se aplica (ex: adequacao quando nao houve erro), marque como PASS.
+      - Formatacoes diferentes do mesmo valor sao aceitaveis (1500 = R$ 1.500,00 = mil e quinhentos).
+      - O assistente pode adicionar contexto util (ex: "saldo disponivel") sem ser considerado alucinacao.
+    created_at: "2026-02-04"
+    author: "initial"
+    change_note: "Initial version extracted from llm_judge.py"

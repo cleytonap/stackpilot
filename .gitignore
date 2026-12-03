@@ -1,0 +1,97 @@
+# StackPilot - Git Ignore
+
+# ===== Environment Variables =====
+.env
+.env.local
+.env.*.local
+.env.docker
+*.env
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# ===== Node.js =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+# package-lock.json - Commitado para Docker
+# yarn.lock - Commitado para Docker
+
+# ===== Next.js =====
+.next/
+out/
+*.tsbuildinfo
+
+# ===== Docker =====
+.dockerignore  # já commitado, mas se precisar ignorar variações
+docker-compose.override.yml
+
+# ===== Databases =====
+*.db
+*.sqlite
+*.sqlite3
+postgres_data/
+redis_data/
+
+# ===== IDEs =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== OS =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ===== Logs =====
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== Testing =====
+coverage/
+.nyc_output
+TEST*.xml
+
+# ===== Temporary files =====
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# ===== Build outputs =====
+dist/
+build/
+target/
+
+# ===== Alembic (migrations) =====
+# Comentar se quiser ignorar migrations locais
+# alembic/versions/*.pyc
+

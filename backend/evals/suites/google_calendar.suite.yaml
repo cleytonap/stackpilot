@@ -1,0 +1,9 @@
+# Suite: Google Calendar
+# Tests all main functionalities of the Google Calendar integration.
+# Requires OAuth token with calendar permissions.
+
+description: "Comprehensive test suite for Google Calendar agent functionalities"
+
+prerequisites:
+  credentials:
+    - google_calendar

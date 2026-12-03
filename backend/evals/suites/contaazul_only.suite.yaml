@@ -1,0 +1,27 @@
+name: contaazul_only
+description: "Cobertura completa dos métodos do agente Conta Azul — leitura, escrita e comportamento de confirmação"
+category: "finance"
+priority: 2
+
+# Fixed user — pre-seeded with deterministic Conta Azul ERP data.
+# Prerequisites: run `python evals/seed_contaazul.py` once per month.
+# Same seed and user as contaazul_advanced — both suites share the dataset.
+user: "eval-contaazul@stackpilot.internal"
+
+prerequisites:
+  credentials: []
+  notes: |
+    Usuário fixo com credencial OAuth no banco local.
+    Requer execução prévia de evals/seed_contaazul.py, que cria:
+      - 10 clientes (mix PF/PJ: João Carlos Silva, Maria Fernanda Santos,
+        Construtora Horizonte, Pedro Oliveira, Clínica Bem Estar, Ana Rodrigues,
+        Carlos Lima, Loja Mais Ativa, Fernanda Souza, Tech Solutions Informática)
+      - 120 vendas distribuídas entre os 10 clientes no mês corrente
+      - 110 contas a receber manuais (30 no mês anterior + 80 no mês corrente)
+        mais ~80 recebíveis automáticos das vendas APROVADO
+      - 55 contas a pagar no mês corrente
+    Nota: NF-e, NFS-e, contratos e vendedores não são criados pelo seed.
+    Os casos correspondentes validam que o agente comunica ausência de dados
+    sem alucinar.
+    Token OAuth expira em 1h. Re-rodar o seed ou renovar via
+    CONTAAZUL_CLIENT_ID/SECRET se o token expirar entre seed e evals.
